@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sikkim Monasteries | Cultural Heritage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2c5530;
+            --secondary: #4a7c59;
+            --accent: #8fbc8f;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --text: #333;
+            --text-light: #666;
+            --border: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #fff;
+            font-size: 15px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.8rem;
+        }
+        
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.6rem; }
+        h3 { font-size: 1.3rem; }
+        h4 { font-size: 1.1rem; }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 15px;
+            color: var(--text);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            font-size: 15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 12px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .bar {
+            width: 25px;
+            height: 2px;
+            background-color: var(--dark);
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        /* Home Section */
+        .home-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .home-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .home-content h1 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .home-content p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+        
+        /* Monasteries Section */
+        .region-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            color: var(--text-light);
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .region-content {
+            display: none;
+        }
+        
+        .region-content.active {
+            display: block;
+        }
+        
+        .monastery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .monastery-card {
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .monastery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .monastery-image {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .monastery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .monastery-card:hover .monastery-image img {
+            transform: scale(1.05);
+        }
+        
+        .monastery-info {
+            padding: 20px;
+        }
+        
+        .monastery-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .monastery-info p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            z-index: 10;
+            background: rgba(255,255,255,0.8);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-body {
+            padding: 30px 50px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body {
+                padding: 20px 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .modal-body {
+                padding: 15px 20px;
+            }
+        }
+
+        .monastery-details {
+            margin-bottom: 2rem;
+        }
+        
+        .monastery-details h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .detail-item {
+            margin-bottom: 12px;
+            display: flex;
+            font-size: 14px;
+            padding: 0 20px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            min-width: 180px;
+            color: var(--text);
+            padding-right: 15px;
+        }
+        
+        .monastery-gallery {
+            margin: 30px 0;
+            padding: 0 20px;
+        }
+        
+        .monastery-gallery h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 120px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .monastery-360 {
+            margin: 30px 0;
+            padding: 0 20px;
+        }
+        
+        .monastery-360 h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .monastery-360 iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        /* Map Section */
+        .map-section {
+            background-color: #f8f9fa;
+        }
+        
+        .map-container {
+            height: 450px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        #monastery-map {
+            width: 100%;
+            height: 100%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+        
+        /* Archives Section */
+        .archives-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .archives-content p {
+            font-size: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Calendar Section */
+        .calendar-section {
+            background-color: #f8f9fa;
+        }
+        
+        .calendar-container {
+            background-color: white;
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-nav h3 {
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+        
+        .calendar-nav button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .calendar-nav button:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-day {
+            padding: 10px;
+            text-align: center;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .calendar-date {
+            padding: 8px;
+            text-align: center;
+            border-radius: 4px;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            font-size: 13px;
+            background-color: white;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .calendar-date.has-event {
+            background-color: rgba(44, 85, 48, 0.05);
+            position: relative;
+        }
+        
+        .calendar-date.has-event:after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 5px;
+        }
+        
+        .festivals-list h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .festivals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .festival-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+        }
+        
+        .festival-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .festival-date {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .festival-item p {
+            font-size: 14px;
+            color: var(--text);
+        }
+        
+        /* Booking Section */
+        .booking-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .booking-info h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .booking-info ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-info li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .booking-form {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 6px;
+        }
+        
+        .booking-form h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+        
+        /* List Section */
+        .list-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .monasteries-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .monastery-list-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .monastery-list-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .monastery-list-item h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .monastery-list-item p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section h4 {
+            color: #ccc;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-section p, .footer-section li {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 13px;
+            color: #777;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .booking-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .home-content h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transition: all 0.3s ease;
+                box-shadow: var(--shadow);
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-link {
+                padding: 12px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-toggle {
+                display: flex;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .monastery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .festivals-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .monasteries-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .region-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-button {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid var(--border);
+                border-left: 3px solid transparent;
+            }
+            
+            .tab-button.active {
+                border-bottom: 1px solid var(--border);
+                border-left: 3px solid var(--primary);
+            }
+            
+            .list-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <a href="#home">Sikkim Monasteries</a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#monasteries" class="nav-link">Monasteries</a>
+                <a href="#map" class="nav-link">Locations</a>
+                <a href="#archives" class="nav-link">Archives</a>
+                <a href="#calendar" class="nav-link">Calendar</a>
+                <a href="#booking" class="nav-link">Booking</a>
+                <a href="#list" class="nav-link">Directory</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+        <div class="container">
+            <div class="home-content">
+                <h1>Preserving Sikkim's Monastic Heritage</h1>
+                <p>Sikkim is home to over 200 monasteries dating back to the 17th and 18th centuries. These sacred sites represent a rich tapestry of history, architecture, and spiritual significance that forms the cultural backbone of the region.</p>
+                <p>This digital platform provides comprehensive access to these cultural treasures, offering detailed information, virtual tours, and resources for tourists, researchers, and cultural enthusiasts interested in Sikkim's Buddhist heritage.</p>
+                <a href="#monasteries" class="btn">Explore Monasteries</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Monasteries Section -->
+    <section id="monasteries" class="section monasteries-section">
+        <div class="container">
+            <h2 class="section-title">Monasteries of Sikkim</h2>
+            <p class="section-subtitle">Explore the major monasteries from each region of Sikkim, featuring detailed information, historical context, and virtual tours.</p>
+            
+            <div class="region-tabs">
+                <button class="tab-button active" data-region="east">East Sikkim</button>
+                <button class="tab-button" data-region="north">North Sikkim</button>
+                <button class="tab-button" data-region="south">South Sikkim</button>
+                <button class="tab-button" data-region="west">West Sikkim</button>
+            </div>
+            
+            <div class="region-content active" id="east-content">
+                <div class="monastery-grid">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="region-content" id="north-content">
+                <div class="monastery-grid">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="region-content" id="south-content">
+                <div class="monastery-grid">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="region-content" id="west-content">
+                <div class="monastery-grid">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monastery Modal -->
+    <div id="monastery-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Monastery Locations Section -->
+    <section id="map" class="section map-section">
+        <div class="container">
+            <h2 class="section-title">Monastery Locations</h2>
+            <p class="section-subtitle">Geographical distribution of Sikkim's major monasteries with interactive mapping.</p>
+            <div class="map-container">
+                <div id="monastery-map">Interactive Map Loading...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Archives Section -->
+    <section id="archives" class="section archives-section">
+        <div class="container">
+            <h2 class="section-title">Digital Archives</h2>
+            <p class="section-subtitle">Access scanned manuscripts, murals, and historical documents from Sikkim's monastic traditions.</p>
+            <div class="archives-content">
+                <p>Our digital archives provide researchers and enthusiasts with access to rare manuscripts, murals, and historical documents preserved in Sikkim's monasteries. These resources offer invaluable insights into the region's cultural heritage.</p>
+                <p>For comprehensive archival materials, visit the official repository:</p>
+                <a href="https://eap.bl.uk/collection/EAP880-1" target="_blank" class="btn">Explore Digital Archives</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Calendar Section -->
+    <section id="calendar" class="section calendar-section">
+        <div class="container">
+            <h2 class="section-title">Cultural Calendar</h2>
+            <p class="section-subtitle">Schedule of events, festivals, and rituals observed in Sikkim's monastic communities.</p>
+            <div class="calendar-container">
+                <div class="calendar-nav">
+                    <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="current-month">Month Year</h3>
+                    <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Calendar will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="festivals-list">
+                <h3>Major Festivals of Sikkim</h3>
+                <div id="festivals-container" class="festivals-container">
+                    <!-- Festivals will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Booking Section -->
+    <section id="booking" class="section booking-section">
+        <div class="container">
+            <h2 class="section-title">Visitor Information</h2>
+            <p class="section-subtitle">Plan your visit to Sikkim's monasteries with our booking system and guidelines.</p>
+            <div class="booking-content">
+                <div class="booking-info">
+                    <h3>Visitor Guidelines</h3>
+                    <p>To ensure a respectful and meaningful visit to Sikkim's monasteries, please adhere to the following guidelines:</p>
+                    <ul>
+                        <li>Dress modestly and remove shoes before entering prayer halls</li>
+                        <li>Seek permission before taking photographs</li>
+                        <li>Maintain silence during prayer sessions</li>
+                        <li>Respect local customs and traditions</li>
+                        <li>Follow instructions from monastery staff</li>
+                    </ul>
+                    <p>For guided tours and special access to monastery events, please use the booking form.</p>
+                </div>
+                <div class="booking-form">
+                    <h3>Booking Request</h3>
+                    <form id="tour-booking-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-date">Preferred Visit Date</label>
+                            <input type="date" id="visit-date" name="visit-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="monastery-select">Monastery of Interest</label>
+                            <select id="monastery-select" name="monastery">
+                                <option value="">Select a monastery</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Special Requests</label>
+                            <textarea id="message" name="message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Monasteries List Section -->
+    <section id="list" class="section list-section">
+        <div class="container">
+            <h2 class="section-title">Monastery Directory</h2>
+            <p class="section-subtitle">Comprehensive directory of monasteries across Sikkim's regions.</p>
+            
+            <div class="list-filters">
+                <button class="filter-btn active" data-region="all">All Monasteries</button>
+                <button class="filter-btn" data-region="east">East Sikkim</button>
+                <button class="filter-btn" data-region="north">North Sikkim</button>
+                <button class="filter-btn" data-region="south">South Sikkim</button>
+                <button class="filter-btn" data-region="west">West Sikkim</button>
+            </div>
+            
+            <div class="monasteries-list">
+                <!-- Monastery list will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sikkim Monasteries</h3>
+                    <p>Preserving and promoting the rich cultural heritage of Sikkim's monastic traditions through digital accessibility.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#monasteries">Monasteries</a></li>
+                        <li><a href="#map">Locations</a></li>
+                        <li><a href="#archives">Digital Archives</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#calendar">Cultural Calendar</a></li>
+                        <li><a href="#booking">Visitor Information</a></li>
+                        <li><a href="#list">Monastery Directory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@sikkimmonasteries.org</p>
+                    <p>Phone: +91 123 456 7890</p>
+                    <p>Gangtok, Sikkim 737101</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Sikkim Monasteries Cultural Heritage Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Monastery Data with Image Integration
+        const monasteries = [
+            {
+                id: 1,
+                name: "Choten Monastery",
+                region: "east",
+                imageSrc: "choten1.jpg",
+                gallery: ["choten1.jpg", "choten2.jpg", "choten3.jpg"],
+                district: "East Sikkim",
+                location: "8J73+4WP, M.P.Golai, Tadong, Gangtok, Sikkim 737102, India",
+                established: "1946 A.D.",
+                founder: "H.E. Trulshig Rinpoche (later expanded by Dodrubchen Rinpoche in 1959)",
+                deity: "Follows the Dzogchenpa lineage of the Nyingmapa Sect of Mahayana Buddhism (dedicated to Guru Padmasambhava's teachings)",
+                description: "Choten (Chhoedten) Monastery was originally established in 1946 with a small residential Lhakhang built by H.E. Trulshig Rinpoche in the premises of Deorali Dudul Chhoedten, Gangtok. Later, in 1959, Dodrubchen Rinpoche, a highly respected Nyingmapa Lama from Tibet, arrived and gradually expanded the small Lhakhang into a fully developed monastery. Today, it houses more than 500 monks, compared to the earlier 400–500 during its expansion years. The monastery belongs to the Dzogchenpa lineage of the Nyingmapa Sect of Mahayana Buddhism and serves as a spiritual hub for devotees from Gangtok, Bhutan, and neighboring regions. Every year, during Losar (Tibetan New Year), the monastery conducts the important ritual of Vajra Kilaya Kawang, imparted to devotees a week before the Dubchoe ceremony begins.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758564809202!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ015dGpkMmdF!2m2!1d27.31347793909319!2d88.60477863576438!3f97.3636038168707!4f8.456317098355001!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.3134779,
+                lng: 88.6047786
+            },
+            {
+                id: 2,
+                name: "Gonjang Monastery",
+                region: "east",
+                imageSrc: "gonjang1.jpg",
+                gallery: ["gonjang1.jpg", "gonjang2.jpg", "gonjang3.jpg"],
+                district: "East Sikkim",
+                location: "Tingkye (near Tashi Viewpoint / Gangtok)",
+                established: "1981",
+                founder: "H.E. Tingkye Gonjang Rinpoche",
+                deity: "Nyingma (Jangter tradition)",
+                description: "Tingkye (Tingkey) Gonjang was founded in 1981 by H.E. Tingkye Gonjang Rinpoche; follows the Jangter (Nyingma) tradition and provides monastic education and ritual services. The monastery emphasises monastic schooling (Tibetan & English) and preserves Yolmo/Nyingma ritual artefacts; it's often included in short Gangtok sight-seeing circuits.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758565089783!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ1VwcWV5aHdF!2m2!1d27.36907092833192!2d88.61323361249131!3f352.1691935440618!4f14.417273387719732!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.3690709,
+                lng: 88.6132336
+            },
+            {
+                id: 3,
+                name: "Labrang Monastery",
+                region: "north",
+                imageSrc: "labrang1.jpg",
+                gallery: ["labrang1.jpg", "labrang2.jpg", "labrang3.jpg"],
+                district: "North Sikkim",
+                location: "Near Phodong, ~38 km from Gangtok",
+                established: "1844",
+                founder: "Gyalshe Rigzing Chempa (son of King Tsugphud Namgyal)",
+                deity: "Bronze statue of Karma Guru (Padmasambhava form)",
+                description: "Also called Palden Phuntshog Phodrang; historic Nyingmapa monastery with a museum of statues, sutras and murals; renovated after earthquake damage.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758565537864!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2szZEwzbUFF!2m2!1d27.41800011005887!2d88.57945887534423!3f260!4f0!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.4180001,
+                lng: 88.5794589
+            },
+            {
+                id: 4,
+                name: "Phodang Monastery",
+                region: "north",
+                imageSrc: "phodang1.jpg",
+                gallery: ["phodang1.jpg", "phodang2.jpg", "phodang3.jpg"],
+                district: "North Sikkim",
+                location: "Phodong, North Sikkim",
+                established: "1734",
+                founder: "Chogyal Gyurmed Namgyal",
+                deity: "Maitreya Buddha",
+                description: "Phodong Monastery is one of the six most significant monasteries in Sikkim. Famous for its annual Chaam dance festival, it attracts large numbers of devotees and visitors. It continues to be a vibrant center for Buddhist practice and culture.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758565736720!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREUtSTJBbXdF!2m2!1d27.41250043052966!2d88.58361050014649!3f353.94354955791243!4f-8.031194112317436!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.4125004,
+                lng: 88.5836105
+            },
+            {
+                id: 5,
+                name: "Ralang Monastery",
+                region: "south",
+                imageSrc: "ralang1.jpg",
+                gallery: ["ralang1.jpg", "ralang2.jpg", "ralang3.jpg"],
+                district: "South Sikkim",
+                location: "Ravangla/Rabong, South Sikkim",
+                established: "Construction started 2006 (completed ~2008)",
+                founder: "Rabong Gonpa Managing Committee (headed by Shri Dorje Dajom Bhutia)",
+                deity: "Karma Kagyu lineage",
+                description: "Rabong Monastery is built in the Sikkimese traditional architecture known as 'Rinchhen Surgye'. The monastery occupies the ideal site from where one can look down the Rabong Bazaar. The construction of this beautiful monastery was started in 2006 by the Rabong Gonpa Managing Committee headed by Shri Dorje Dajom Bhutia with Government aid. In the year 2008, the Buddha's relic offered by different countries were enshrined in this monastery. Its main festival is Pang Lhabsol or Religious Marshal Dance dedicated to the protective Deities and it is annually held from the month of August to September. This monastery follows Karma Kagyupa lineage.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758565920641!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRDh5NUc4RGc.!2m2!1d27.3284964274141!2d88.33524768412993!3f117.82284076830385!4f-1.1214041421987986!5f0.4000000000000002" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.3284964,
+                lng: 88.3352477
+            },
+            {
+                id: 6,
+                name: "Serdup Choling Monastery",
+                region: "south",
+                imageSrc: "serdup1.jpg",
+                gallery: ["serdup1.jpg", "serdup2.jpg", "serdup3.jpg"],
+                district: "South Sikkim",
+                location: "Above Ahaley Bhaichung Stadium, Namchi",
+                established: "1967",
+                founder: "Serdup Dungzin Jigme Wangchuk Rinpoche and Khachoed Tulku Dudjom Dorjee (combined efforts)",
+                deity: "Guru Padmasambhava (prominent paintings inside)",
+                description: "Serdup Choling Monastery is located above Ahaley Bhaichung Stadium, Namchi. It was built by the combined efforts of late Serdup Dungzin Jigme Wangchuk Rinpoche and his Brother late Khachoed Tulku Dudjom Dorjee in the year 1967. The monastery equally observes all the Buddhist holy ceremonies throughout the year. Presently his son Ven. Serdup Dungzin Lodoe Chophel is a custodian of this monastery. The monastery follows Nyingmapa Sect of Jhangter lineage.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758566003970!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzRxN0s5REE.!2m2!1d27.16255201692663!2d88.35457522715012!3f147.31274758155325!4f12.211282297240615!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.1625520,
+                lng: 88.3545752
+            },
+            {
+                id: 7,
+                name: "Pemayangtse Monastery",
+                region: "west",
+                imageSrc: "pemayangtse1.jpg",
+                gallery: ["pemayangtse1.jpg", "pemayangtse2.jpg", "pemayangtse3.jpg"],
+                district: "West Sikkim",
+                location: "Pelling, West Sikkim",
+                established: "1650–1651",
+                founder: "Lama Lhatsun Chempo",
+                deity: "Padmasambhava (Guru Rinpoche)",
+                description: "Pemayangtse is one of the oldest and most important monasteries in Sikkim. It is the principal monastery of the Nyingma order and was built to house only 'pure monks' (Pemayangtse means 'Perfect Sublime Lotus'). It is famous for its exquisite wooden sculptures and panoramic views of the Kanchenjunga range.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758566254777!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVoSlhucEFF!2m2!1d27.30518919282202!2d88.25156580066201!3f193.44528183894698!4f22.21421343041095!5f0.4000000000000002" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.3051892,
+                lng: 88.2515658
+            },
+            {
+                id: 8,
+                name: "Tashiding Monastery",
+                region: "west",
+                imageSrc: "tashiding1.jpg",
+                gallery: ["tashiding1.jpg", "tashiding2.jpg", "tashiding3.jpg"],
+                district: "West Sikkim",
+                location: "Tashiding, near Yuksom, West Sikkim",
+                established: "1651",
+                founder: "Ngadak Sempa Chempo Phunshok Rigzin",
+                deity: "Padmasambhava (Guru Rinpoche)",
+                description: "One of the holiest monasteries in Sikkim, Tashiding means 'The Devoted Central Glory.' It is famous for the annual Bumchu Festival, where holy water is drawn to predict the future. The monastery is considered a spiritual heart of Sikkim and is closely associated with Guru Padmasambhava's prophecies.",
+                view360: '<iframe src="https://www.google.com/maps/embed?pb=!4v1758566316912!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0V6c08zSWc.!2m2!1d27.30891943909927!2d88.29787983128344!3f197.19232081722723!4f5.060527426518462!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                lat: 27.3089194,
+                lng: 88.2978798
+            }
+        ];
+
+        // Festival Data
+        const festivals = [
+            { name: "Maghe Sankranti", date: "January 14", description: "First day of the tenth month of the Bikram Sambat calendar heralding warmer weather." },
+            { name: "Sonam Lochar", date: "Varies (Lunar Calendar)", description: "Tamang Community New Year celebration." },
+            { name: "Losar", date: "Varies (Tibetan Lunar Calendar)", description: "Tibetan New Year celebrated across Sikkim." },
+            { name: "Holi", date: "Varies (March)", description: "Hindu festival of colors symbolizing victory of good over evil." },
+            { name: "Ramnawami (Chaite Dasain)", date: "Varies (March/April)", description: "Festival dedicated to the memory of Lord Rama." },
+            { name: "Good Friday", date: "Varies (March/April)", description: "Christian observance of Jesus Christ's crucifixion." },
+            { name: "Sakewa", date: "Varies (April/May)", description: "Kirat Khambu Rai community festival worshiping mother earth." },
+            { name: "Saga Dawa", date: "Varies (May/June)", description: "Most important religious day for Buddhists worldwide." },
+            { name: "Id Ul Fitr", date: "Varies (Islamic Calendar)", description: "Muslim festival marking the end of Ramadan." },
+            { name: "Bhanu Jayanti", date: "July 13", description: "Birth anniversary of Nepali poet Adikabi Bhanu Bhakta Acharya." }
+        ];
+
+        // Complete Monasteries List
+        const allMonasteries = [
+            // East Sikkim
+            { name: "Amba Mamring Monastery", year: "1929", region: "east" },
+            { name: "Bakcham Monastery", year: "1966", region: "east" },
+            { name: "Bongyong Ani Gonpa", year: "2005", region: "east" },
+            { name: "Burtuk Ugen Pemacholing Monastery", year: "2000", region: "east" },
+            { name: "Choten Monastery", year: "1946", region: "east" },
+            { name: "Dichen Choling Monastery", year: "1987", region: "east" },
+            { name: "Dolepchen Boudha Sanskrit Monastery", year: "1991", region: "east" },
+            { name: "Duchi Gyalton Monastery", year: "2002", region: "east" },
+            { name: "Enchey Monastery", year: "1840", region: "east" },
+            { name: "Kagon Tshechhogling Monastery", year: "1977", region: "east" },
+            { name: "Kathog Dorjeden Monastery", year: "1840", region: "east" },
+            { name: "Khatek Pema Choling Monastery", year: "1985", region: "east" },
+            { name: "Lingdok Tsangkhar Monastery", year: "1862", region: "east" },
+            { name: "Lingdum Zurmang Monastery", year: "1999", region: "east" },
+            { name: "Linkoed Monastery", year: "1840", region: "east" },
+            { name: "Martam Namdzong", year: "1917", region: "east" },
+            { name: "Martam Tsangkhar Monastery", year: "1951", region: "east" },
+            { name: "Old Rumtek Monastery", year: "1734", region: "east" },
+            { name: "Pabyuk Monastery", year: "1875", region: "east" },
+            { name: "Pandam Monastery", year: "1955", region: "east" },
+            { name: "Pathing Matsang Monastery", year: "1860", region: "east" },
+            { name: "Radong Tensung Monastery", year: "1959", region: "east" },
+            { name: "Raloong Monastery", year: "1956", region: "east" },
+            { name: "Ray Mindu Katenling Monastery", year: "1873", region: "east" },
+            { name: "Rinak Monastery", year: "1841", region: "east" },
+            { name: "Rumtek Dharma Chakra Centre", year: "1962", region: "east" },
+            { name: "Samdong Mintokgang Monastery", year: "1913", region: "east" },
+            { name: "Sang Monastery", year: "1912", region: "east" },
+            { name: "Sang-Ngor Monastery", year: "1961", region: "east" },
+            { name: "Simig Monastery", year: "1843", region: "east" },
+            { name: "Singtam Monastery", year: "1992", region: "east" },
+            { name: "Sumon Thubten Gatsalling Monastery", year: "1924", region: "east" },
+            { name: "Taglung Domsumling Monastery", year: "1987", region: "east" },
+            { name: "Taktse Ani Gonpa", year: "1980", region: "east" },
+            { name: "Thumon Monastery", year: "1921", region: "east" },
+            { name: "Tingkye Gonjang Monastery", year: "1981", region: "east" },
+            { name: "Tsangek Monastery", year: "1888", region: "east" },
+            { name: "Tsulakhang Monastery", year: "1898", region: "east" },
+            { name: "Karthok Monastery", year: "Unknown", region: "east" },
+            { name: "Rhenock Monastery", year: "Unknown", region: "east" },
+            { name: "Simik Monastery", year: "Unknown", region: "east" },
+            
+            // North Sikkim
+            { name: "Barphog Monastery", year: "1957", region: "north" },
+            { name: "Gor Monastery", year: "2002", region: "north" },
+            { name: "Hee Gyathang Monastery", year: "1914", region: "north" },
+            { name: "Kabi Monastery", year: "1911", region: "north" },
+            { name: "Labrang Monastery", year: "1844", region: "north" },
+            { name: "Lachen Monastery", year: "1858", region: "north" },
+            { name: "Lachen Thangu Monastery", year: "1947", region: "north" },
+            { name: "Lachung Monastery", year: "1850", region: "north" },
+            { name: "Lingthem Gonpa", year: "1857", region: "north" },
+            { name: "Malam Monastery", year: "1928", region: "north" },
+            { name: "Nage Monastery", year: "1937", region: "north" },
+            { name: "Phensang Monastery", year: "1721", region: "north" },
+            { name: "Phodang Monastery", year: "1734", region: "north" },
+            { name: "Ringyim Monastery", year: "1852", region: "north" },
+            { name: "Shagyong Monastery", year: "1940", region: "north" },
+            { name: "Ship Kunzang Choling Monastery", year: "1900", region: "north" },
+            { name: "Silem Phagyal Monastery", year: "1967", region: "north" },
+            { name: "Singchit Ngadag Monastery", year: "1890", region: "north" },
+            { name: "Sontam Tensung Monastery", year: "1884", region: "north" },
+            { name: "Tareng Gonpa", year: "1929", region: "north" },
+            { name: "Tholung Monastery", year: "1789", region: "north" },
+            { name: "Tingbung Monastery", year: "1843", region: "north" },
+            { name: "Tsawang Choling Monastery", year: "1936", region: "north" },
+            { name: "Tsungthang Monastery", year: "1788", region: "north" },
+            { name: "Chawayng Ani Monastery", year: "Unknown", region: "north" },
+            
+            // South Sikkim
+            { name: "Ben Monastery", year: "1902", region: "south" },
+            { name: "Bon Monastery", year: "1980", region: "south" },
+            { name: "Bumtar Namdroling Monastery", year: "1939", region: "south" },
+            { name: "Burmiok Norbugang Monastery", year: "1992", region: "south" },
+            { name: "Doling Monastery", year: "1718", region: "south" },
+            { name: "Gagyong Monastery", year: "2005", region: "south" },
+            { name: "Kewzing Monastery", year: "1974", region: "south" },
+            { name: "Linge Phagyal Monastery", year: "1862", region: "south" },
+            { name: "Malli Tashi Chodarling Monastery", year: "1915", region: "south" },
+            { name: "Mangbro Monastery", year: "1790", region: "south" },
+            { name: "Namthang Norbu Tsho-Ling Monastery", year: "1914", region: "south" },
+            { name: "Namthang Nyima Choling Monastery", year: "1997", region: "south" },
+            { name: "Namtse Ahaley Monastery", year: "1948", region: "south" },
+            { name: "Namtse Nga-Dag Monastery", year: "1684", region: "south" },
+            { name: "Parbing Monastery", year: "1935", region: "south" },
+            { name: "Rabong Kunphenling Tsechu Monastery", year: "1972", region: "south" },
+            { name: "Rabong Monastery", year: "2006", region: "south" },
+            { name: "Ralong Monastery", year: "1730", region: "south" },
+            { name: "Ralong Palchen Choling Monastery", year: "1995", region: "south" },
+            { name: "Sangmo Sharchog Bephug Monastery", year: "1921", region: "south" },
+            { name: "Serdup Choling Monastery", year: "1967", region: "south" },
+            { name: "Sorok Tamang Monastery", year: "1962", region: "south" },
+            { name: "Suiram Risung Monastery", year: "1995", region: "south" },
+            { name: "Tekling Dzokchen Monastery", year: "1936", region: "south" },
+            { name: "Wok Pabong Monastery", year: "1915", region: "south" },
+            { name: "Yangang Changchub Tamu Monastery", year: "1982", region: "south" },
+            { name: "Yangang Gonpa", year: "1787", region: "south" },
+            { name: "Namchi Monastery", year: "Unknown", region: "south" },
+            { name: "Tendong Gumpa", year: "Unknown", region: "south" },
+            
+            // West Sikkim
+            { name: "Aden Wolung Monastery", year: "1913", region: "west" },
+            { name: "Chakung Monastery", year: "1847", region: "west" },
+            { name: "Dodak Tamu Monastery", year: "2005", region: "west" },
+            { name: "Dubde Monastery", year: "1647", region: "west" },
+            { name: "Hungri Monastery", year: "1922", region: "west" },
+            { name: "Khachoedpalri Monastery", year: "1760", region: "west" },
+            { name: "Lhuntse Monastery", year: "1850", region: "west" },
+            { name: "Melli-Atsing Monastery", year: "1740", region: "west" },
+            { name: "Nubling Monastery", year: "1875", region: "west" },
+            { name: "Okhery Monastery", year: "1949", region: "west" },
+            { name: "Pemayangtse Monastery", year: "1650–1651", region: "west" },
+            { name: "Rinchen Choling Tamu Monastery", year: "1996", region: "west" },
+            { name: "Rinchenpung Monastery", year: "1730", region: "west" },
+            { name: "Sanga Choeling Monastery", year: "1649–1650", region: "west" },
+            { name: "Silnon Monastery", year: "1716", region: "west" },
+            { name: "Sri Badam Monastery", year: "1976", region: "west" },
+            { name: "Tashi Samboling Tamang Monastery", year: "1967", region: "west" },
+            { name: "Tashiding Monastery", year: "1651", region: "west" },
+            { name: "Bermiok Monastery", year: "1873", region: "west" }
+        ];
+
+        // DOM Elements
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const regionContents = document.querySelectorAll('.region-content');
+        const modal = document.getElementById('monastery-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const modalBody = document.getElementById('modal-body');
+        const prevMonthBtn = document.getElementById('prev-month');
+        const nextMonthBtn = document.getElementById('next-month');
+        const currentMonthEl = document.getElementById('current-month');
+        const calendarGrid = document.getElementById('calendar-grid');
+        const festivalsContainer = document.getElementById('festivals-container');
+        const bookingForm = document.getElementById('tour-booking-form');
+        const monasterySelect = document.getElementById('monastery-select');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const monasteriesList = document.querySelector('.monasteries-list');
+
+        // Global Variables
+        let currentDate = new Date();
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation Toggle
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                navToggle.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                });
+            });
+            
+            // Region Tabs
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const region = this.getAttribute('data-region');
+                    
+                    // Update active tab
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    regionContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${region}-content`) {
+                            content.classList.add('active');
+                        }
+                    });
+                    
+                    // Populate monastery cards for the selected region
+                    populateMonasteryCards(region);
+                });
+            });
+            
+            // Modal Close
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Calendar Navigation
+            prevMonthBtn.addEventListener('click', function() {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+            
+            nextMonthBtn.addEventListener('click', function() {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+            
+            // Booking Form Submission
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your booking request! We will contact you shortly.');
+                bookingForm.reset();
+            });
+            
+            // Monastery List Filtering
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const region = this.getAttribute('data-region');
+                    
+                    // Update active filter
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter monasteries
+                    populateMonasteriesList(region);
+                });
+            });
+            
+            // Populate monastery select in booking form
+            populateMonasterySelect();
+            
+            // Initialize content
+            populateMonasteryCards('east');
+            renderCalendar();
+            populateFestivalsList();
+            populateMonasteriesList('all');
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                }
+            });
+        });
+
+        // Populate Monastery Cards
+        function populateMonasteryCards(region) {
+            const regionContent = document.getElementById(`${region}-content`);
+            const monasteryGrid = regionContent.querySelector('.monastery-grid');
+            
+            // Clear existing content
+            monasteryGrid.innerHTML = '';
+            
+            // Filter monasteries by region
+            const regionMonasteries = monasteries.filter(monastery => monastery.region === region);
+            
+            // Create cards for each monastery
+            regionMonasteries.forEach(monastery => {
+                const card = document.createElement('div');
+                card.className = 'monastery-card';
+                card.setAttribute('data-id', monastery.id);
+                
+                card.innerHTML = `
+                    <div class="monastery-image">
+                        <img src="${monastery.imageSrc}" alt="${monastery.name}">
+                    </div>
+                    <div class="monastery-info">
+                        <h3>${monastery.name}</h3>
+                        <p><strong>District:</strong> ${monastery.district}</p>
+                        <p><strong>Established:</strong> ${monastery.established}</p>
+                        <p>${monastery.description.substring(0, 120)}...</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    openMonasteryModal(monastery.id);
+                });
+                
+                monasteryGrid.appendChild(card);
+            });
+        }
+
+        // Open Monastery Modal
+        function openMonasteryModal(id) {
+            const monastery = monasteries.find(m => m.id === id);
+            
+            if (!monastery) return;
+            
+            // Create gallery HTML
+            const galleryHTML = monastery.gallery.map((img, index) => 
+                `<div class="gallery-item"><img src="${img}" alt="${monastery.name} Photo ${index + 1}"></div>`
+            ).join('');
+            
+            modalBody.innerHTML = `
+                <div class="monastery-details">
+                    <h2>${monastery.name}</h2>
+                    <div class="detail-item">
+                        <span class="detail-label">District:</span>
+                        <span>${monastery.district}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Location:</span>
+                        <span>${monastery.location}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Year Established:</span>
+                        <span>${monastery.established}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Founder Name:</span>
+                        <span>${monastery.founder}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Main Deity/Tradition:</span>
+                        <span>${monastery.deity}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Description:</span>
+                        <span>${monastery.description}</span>
+                    </div>
+                </div>
+                
+                <div class="monastery-gallery">
+                    <h3>Gallery</h3>
+                    <div class="gallery-grid">
+                        ${galleryHTML}
+                    </div>
+                </div>
+                
+                <div class="monastery-360">
+                    <h3>360° View</h3>
+                    ${monastery.view360}
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Render Calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update current month display
+            currentMonthEl.textContent = currentDate.toLocaleDateString('en-US', { 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            
+            // Clear calendar
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day';
+                dayEl.textContent = day;
+                calendarGrid.appendChild(dayEl);
+            });
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date empty';
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateEl = document.createElement('div');
+                dateEl.className = 'calendar-date';
+                dateEl.textContent = day;
+                
+                // Check if this date has any festivals (simplified check)
+                const hasFestival = Math.random() > 0.8; // Random for demo
+                
+                if (hasFestival) {
+                    dateEl.classList.add('has-event');
+                }
+                
+                calendarGrid.appendChild(dateEl);
+            }
+        }
+
+        // Populate Festivals List
+        function populateFestivalsList() {
+            festivalsContainer.innerHTML = '';
+            
+            festivals.forEach(festival => {
+                const festivalEl = document.createElement('div');
+                festivalEl.className = 'festival-item';
+                
+                festivalEl.innerHTML = `
+                    <h4>${festival.name}</h4>
+                    <p class="festival-date">Date: ${festival.date}</p>
+                    <p>${festival.description}</p>
+                `;
+                
+                festivalsContainer.appendChild(festivalEl);
+            });
+        }
+
+        // Populate Monastery Select in Booking Form
+        function populateMonasterySelect() {
+            monasterySelect.innerHTML = '<option value="">Select a monastery</option>';
+            
+            monasteries.forEach(monastery => {
+                const option = document.createElement('option');
+                option.value = monastery.id;
+                option.textContent = monastery.name;
+                monasterySelect.appendChild(option);
+            });
+        }
+
+        // Populate Monasteries List
+        function populateMonasteriesList(region) {
+            monasteriesList.innerHTML = '';
+            
+            let filteredMonasteries = allMonasteries;
+            
+            if (region !== 'all') {
+                filteredMonasteries = allMonasteries.filter(m => m.region === region);
+            }
+            
+            filteredMonasteries.forEach(monastery => {
+                const item = document.createElement('div');
+                item.className = 'monastery-list-item'
+                item.innerHTML = `
+                    <h3>${monastery.name}</h3>
+                    <p><strong>Established:</strong> ${monastery.year}</p>
+                    <p><strong>Region:</strong> ${monastery.region.charAt(0).toUpperCase() + monastery.region.slice(1)} Sikkim</p>
+                `;
+                
+                monasteriesList.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>

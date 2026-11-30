@@ -1,0 +1,171 @@
+01: Implement a Java Servlet to handle HTTP 
+
+Step 1: Index.html
+Step 2: create RequestHandler.java
+Step 3:add code to  web.xml
+
+
+--------------------------------------
+02: Session Management using cookies
+Step 1: index.html
+step 2: create class SetCookieServlet.java
+step 3:create class ReadCookieServlet.java
+------------------------------------------------
+
+
+03.URL REWRITING:
+Step 1:Index.html
+
+step 2: create class StartServlet .java
+step 3:create class WelcomeServlet .java
+
+-----------------------
+04: Develop a user session management system using HupSession API
+
+
+Step 1:Index.html
+
+step 2: create class class LoginServlet extends HttpServlet 
+step 3:create class ProfileServlet extends HttpServlet 
+step 4:create class LogoutServlet extends HttpServlet 
+
+-------------------------------------------------------
+
+05-5.	Implement application for servlet collaboration.
+
+Step 1:Index.html
+step 2: create class class FirstServlet extends HttpServlet 
+tep 3:create classSecondServlet extends HttpServlet 
+
+
+ ----------------------------------------------------
+6.Implement application to demonstrate servlets filter.
+
+Step1:index.html
+step 2: create class WelcomeServlet extends HttpServlet 
+step 3: create class LoggingFilter implements Filter
+----------------------------------------------------------------
+
+07.Create a JSP page with form handling 
+--------------------------------------------------
+08: 8.	Implement a database-driven web application using JSP and Servlets.
+
+-----------------------------------------------------
+08: Implement code for MVC Architecture
+-----------------------------------------------------
+
+9. Develop a real-time chat application using WebSockets
+step 1: create Dynamic web application
+step 2:   create ChatEndpoint.java
+step 3: index.jsp
+step 4: chat.jsp
+
+10.Implement Hibernate ORM and perform basie CRUD operations
+step 1: create application 
+		Step 1: Create Maven Project
+	Go to File → New → Maven Project
+	Check Create a simple project (skip archetype selection)
+	Click Next
+	Fill details:
+	Group Id: com.example
+	Artifact Id: HibernateCRUDExample
+	Click Finish
+
+Step 2:Add Hibernate & MySQL Dependencies
+
+step 3:Step 3: Project Folder Structure
+	After Maven setup, your structure should look like:
+	HibernateCRUDExample/
+	 ├─ src/main/java/
+	 │   ├─ com/example/entity/Student.java
+ 	 │   ├─ com/example/util/HibernateUtil.java
+ 	 │   └─ com/example/main/App.java
+ 	 ├─ src/main/resources/
+ 	 │   └─ hibernate.cfg.xml
+	 ├─ pom.xml
+________________________________________
+
+step 4: 
+	Create Student.java
+	Create HibernateUtil.java
+	Create hibernate.cfg.xml
+	Create App.java
+
+step 5: Create MySQL Database
+	 
+	CREATE DATABASE hibernate_demo;
+	USE hibernate_demo;
+step 5:RUN: go to main.app --right click--select runas java application
+
+
+----------------------------------------------------------------------------------
+
+8. Enable Hibernate caching and compare performance.
+
+Step 1: Create New Maven Project
+Step 2: Add Dependencies (pom.xml)
+Step 3: Create Database
+In MySQL:
+CREATE DATABASE hibernate_cache_demo;
+USE hibernate_cache_demo;
+
+Step 4: Create Entity — Student.java
+
+Step 5: Hibernate Configuration — 
+	hibernate.cfg.xml
+        Ecache.xml
+Step 6: Hibernate Utility — HibernateUtil.java
+step 7: create main class:  CacheDemo.java
+Step 8: Insert One Record Manually (Only Once)
+Either insert from MySQL directly:
+INSERT INTO students (name, email) VALUES ('Vikram', 'vikram@gmail.com');
+Step 9: Run the Project
+OUTPUT:
+Hibernate: select student0_.id as id1_0_0_, student0_.age as age2_0_0_, student0_.name as name3_0_0_ from student student0_ where student0_.id=?
+First session student: Student [id=1, name=Alice, age=20]
+Second session student: Student [id=1, name=Alice, age=20]
+ 
+
+------------------------------------------------------------------
+
+
+9. Build a RESTful API using Spring Boot
+
+Step 1: Create a Maven Spring Boot Project
+You can use Spring Initializr (https://start.spring.io/) with these settings:
+•	Dependencies:
+		Spring Web
+		Spring Data JPA
+		MySQL Driver
+		Spring Boot DevTools (optional)
+
+Step 2: Configure MySQL Database
+Step 3: Create the Student Entity
+
+Step 4: Create Repository
+Step 5: Create Service (Optional but clean)
+
+Step 6: Create REST Controller
+Step 7: Main Application(Already present -)
+
+Step 8: Run & Test API
+1.Create a student:
+	POST    http://localhost:8080/api/students 
+		H "Content-Type: application/json" \
+		-d '{"name":"Alice","age":20}'
+2.Get all students:
+ 	 http://localhost:8080/api/students
+3.Get student with ID 1:
+ 	http://localhost:8080/api/students/1
+4.Update student with ID 1:
+  	PUT http://localhost:8080/api/students/1 \
+		-H "Content-Type: application/json" \
+		-d '{"name":"Alice Updated","age":21}'
+5.Delete student with ID 1:
+	DELETE http://localhost:8080/api/students/1
+
+
+-----------------------------------------------------------------------------
+
+
+
