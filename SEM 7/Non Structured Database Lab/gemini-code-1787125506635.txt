@@ -1,0 +1,1074 @@
+================================================================================
+EXPERIMENT 2: IMPLEMENTING ADVANCED MONGODB QUERIES USING FILTERING,
+             PROJECTION, AND SORTING
+================================================================================
+
+OBJECTIVE:
+To implement advanced MongoDB querying techniques including conditional 
+filtering, field projections, single and compound sorting, limiting results, 
+array evaluation, regular expressions, and aggregation pipelines on a 
+document-oriented database.
+
+--------------------------------------------------------------------------------
+DATABASE SCHEMA & SAMPLE SETUP
+--------------------------------------------------------------------------------
+
+Schema Definition:
+{
+  name: "Amit",
+  age: 21,
+  department: "Computer Science",
+  marks: 85,
+  city: "Pune",
+  skills: ["MongoDB", "Java", "Python"],
+  address: {
+    street: "FC Road",
+    pincode: 411004
+  }
+}
+
+Setup Queries:
+> use college
+> db.createCollection("students")
+> db.students.insertMany([
+    {
+      name: "Shubham",
+      age: 21,
+      department: "Computer Science",
+      marks: 85,
+      city: "Pune",
+      skills: ["MongoDB", "Java", "Python"],
+      address: { street: "FC Road", pincode: 411004 }
+    },
+    {
+      name: "Virendra",
+      age: 22,
+      department: "Information Technology",
+      marks: 78,
+      city: "Mumbai",
+      skills: ["Java", "Python", "MongoDB"],
+      address: { street: "Andheri Road", pincode: 400001 }
+    },
+    {
+      name: "Anuj",
+      age: 19,
+      department: "Computer Science",
+      marks: 92,
+      city: "Pune",
+      skills: ["MongoDB", "Python", "C++", "JavaScript"],
+      address: { street: "Baner Road", pincode: 411045 }
+    },
+    {
+      name: "Abhishek",
+      age: 20,
+      department: "Computer Science",
+      marks: 88,
+      city: "Nashik",
+      skills: ["MongoDB", "Java", "Python", "C++"],
+      address: { street: "College Road", pincode: 422005 }
+    },
+    {
+      name: "Shreeya",
+      age: 21,
+      department: "Information Technology",
+      marks: 65,
+      city: "Mumbai",
+      skills: ["Java", "HTML"],
+      address: { street: "Dadar Road", pincode: 400014 }
+    },
+    {
+      name: "Preeti",
+      age: 23,
+      department: "Computer Science",
+      marks: 72,
+      city: "Kolhapur",
+      skills: ["Python", "C++", "SQL"],
+      address: { street: "Rajarampuri", pincode: 416001 }
+    },
+    {
+      name: "Ananya",
+      age: 19,
+      department: "Computer Science",
+      marks: 95,
+      city: "Pune",
+      skills: ["Python", "JavaScript", "TensorFlow"],
+      address: { street: "Kothrud Road", pincode: 411038 }
+    },
+    {
+      name: "Rahul",
+      age: 18,
+      department: "Computer Science",
+      marks: 89,
+      city: "Mumbai",
+      skills: ["MongoDB", "Java", "Python"],
+      address: { street: "Powai Road", pincode: 400076 }
+    },
+    {
+      name: "Pankaj",
+      age: 24,
+      department: "Mechanical",
+      marks: 55,
+      city: "Nashik",
+      skills: ["AutoCAD", "C"],
+      address: { street: "Gangapur Road", pincode: 422013 }
+    },
+    {
+      name: "Tanmay",
+      age: 20,
+      department: "Information Technology",
+      marks: 82,
+      city: "Pune",
+      skills: ["MongoDB", "Python", "JavaScript"],
+      address: { street: "Viman Nagar", pincode: 411014 }
+    },
+    {
+      name: "Arjun",
+      age: 22,
+      department: "Computer Science",
+      marks: 91,
+      city: "Nashik",
+      skills: ["MongoDB", "Java", "Python", "React"],
+      address: { street: "Panchavati", pincode: 422003 }
+    },
+    {
+      name: "Neha",
+      age: 21,
+      department: "Information Technology",
+      marks: 74,
+      city: "Kolhapur",
+      skills: ["Python", "SQL", "Java"],
+      address: { street: "Shahupuri", pincode: 416002 }
+    },
+    {
+      name: "Varun",
+      age: 19,
+      department: "Computer Science",
+      marks: 68,
+      city: "Pune",
+      skills: ["MongoDB", "Python"],
+      address: { street: "Wakad Road", pincode: 411057 }
+    },
+    {
+      name: "Akshay",
+      age: 20,
+      department: "Information Technology",
+      marks: 87,
+      city: "Mumbai",
+      skills: ["MongoDB", "Java", "Python"],
+      address: { street: "Bandra Road", pincode: 400050 }
+    },
+    {
+      name: "Nikhil",
+      age: 23,
+      department: "Computer Science",
+      marks: 59,
+      city: "Satara",
+      skills: ["C", "C++"],
+      address: { street: "Powai Naka", pincode: 415001 }
+    },
+    {
+      name: "Manish",
+      age: 18,
+      department: "Computer Science",
+      marks: 96,
+      city: "Pune",
+      skills: ["MongoDB", "Python", "Java", "C++", "React"],
+      address: { street: "Aundh Road", pincode: 411007 }
+    },
+    {
+      name: "Ishan",
+      age: 22,
+      department: "Information Technology",
+      marks: 83,
+      city: "Nashik",
+      skills: ["MongoDB", "Python", "Java"],
+      address: { street: "Indira Nagar", pincode: 422009 }
+    },
+    {
+      name: "Riya",
+      age: 20,
+      department: "Computer Science",
+      marks: 76,
+      city: "Mumbai",
+      skills: ["Python", "JavaScript"],
+      address: { street: "Thane Road", pincode: 400601 }
+    },
+    {
+      name: "Anand",
+      age: 21,
+      department: "Information Technology",
+      marks: 93,
+      city: "Pune",
+      skills: ["MongoDB", "Java", "Python", "Node.js"],
+      address: { street: "Koregaon Park", pincode: 411001 }
+    },
+    {
+      name: "Gaurav",
+      age: 25,
+      department: "Mechanical",
+      marks: 48,
+      city: "Kolhapur",
+      skills: ["AutoCAD", "C"],
+      address: { street: "Tarabai Park", pincode: 416003 }
+    }
+  ])
+
+================================================================================
+SECTION 1: FILTERING
+================================================================================
+
+Q1. Write a query to display all students belonging to the Computer Science department.
+Query:
+db.students.find({ department: "Computer Science" })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', age: 23, department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ], address: { street: 'Powai Naka', pincode: 415001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q2. Find students whose marks are greater than 80.
+Query:
+db.students.find({ marks: { $gt: 80 } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q3. Find students whose marks are between 60 and 90.
+Query:
+db.students.find({ marks: { $gte: 60, $lte: 90 } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q4. Find students whose age is less than 22 and marks are greater than 75.
+Query:
+db.students.find({ age: { $lt: 22 }, marks: { $gt: 75 } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q5. Find students who belong to either Computer Science or Information Technology.
+Query:
+db.students.find({
+  $or: [
+    { department: "Computer Science" },
+    { department: "Information Technology" }
+  ]
+})
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', age: 23, department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ], address: { street: 'Powai Naka', pincode: 415001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q6. Find students who are not from Pune.
+Query:
+db.students.find({ city: { $ne: "Pune" } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', age: 24, department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ], address: { street: 'Gangapur Road', pincode: 422013 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', age: 23, department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ], address: { street: 'Powai Naka', pincode: 415001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ac'), name: 'Gaurav', age: 25, department: 'Mechanical', marks: 48, city: 'Kolhapur', skills: [ 'AutoCAD', 'C' ], address: { street: 'Tarabai Park', pincode: 416003 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q7. Find students whose skills array contains MongoDB.
+Query:
+db.students.find({ skills: "MongoDB" })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q8. Find students who have both Java and Python in their skills.
+Query:
+db.students.find({ skills: { $all: ["Java", "Python"] } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q9. Find students whose city is either Pune, Mumbai, or Nashik.
+Query:
+db.students.find({ city: { $in: ["Pune", "Mumbai", "Nashik"] } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', age: 24, department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ], address: { street: 'Gangapur Road', pincode: 422013 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q10. Find students whose name starts with the letter "A" using a regular expression.
+Query:
+db.students.find({ name: { $regex: "^A" } })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+================================================================================
+SECTION 2: PROJECTION
+================================================================================
+
+Q11. Display only the student name and marks, excluding _id.
+Query:
+db.students.find({}, { name: 1, marks: 1, _id: 0 })
+
+Output:
+[
+  { name: 'Shubham', marks: 85 },
+  { name: 'Virendra', marks: 78 },
+  { name: 'Anuj', marks: 92 },
+  { name: 'Abhishek', marks: 88 },
+  { name: 'Shreeya', marks: 65 },
+  { name: 'Preeti', marks: 72 },
+  { name: 'Ananya', marks: 95 },
+  { name: 'Rahul', marks: 89 },
+  { name: 'Pankaj', marks: 55 },
+  { name: 'Tanmay', marks: 82 },
+  { name: 'Arjun', marks: 91 },
+  { name: 'Neha', marks: 74 },
+  { name: 'Varun', marks: 68 },
+  { name: 'Akshay', marks: 87 },
+  { name: 'Nikhil', marks: 59 },
+  { name: 'Manish', marks: 96 },
+  { name: 'Ishan', marks: 83 },
+  { name: 'Riya', marks: 76 },
+  { name: 'Anand', marks: 93 },
+  { name: 'Gaurav', marks: 48 }
+]
+
+--------------------------------------------------------------------------------
+
+Q12. Display students' name, department, and city only.
+Query:
+db.students.find({}, { name: 1, department: 1, city: 1, _id: 0 })
+
+Output:
+[
+  { name: 'Shubham', department: 'Computer Science', city: 'Pune' },
+  { name: 'Virendra', department: 'Information Technology', city: 'Mumbai' },
+  { name: 'Anuj', department: 'Computer Science', city: 'Pune' },
+  { name: 'Abhishek', department: 'Computer Science', city: 'Nashik' },
+  { name: 'Shreeya', department: 'Information Technology', city: 'Mumbai' },
+  { name: 'Preeti', department: 'Computer Science', city: 'Kolhapur' },
+  { name: 'Ananya', department: 'Computer Science', city: 'Pune' },
+  { name: 'Rahul', department: 'Computer Science', city: 'Mumbai' },
+  { name: 'Pankaj', department: 'Mechanical', city: 'Nashik' },
+  { name: 'Tanmay', department: 'Information Technology', city: 'Pune' },
+  { name: 'Arjun', department: 'Computer Science', city: 'Nashik' },
+  { name: 'Neha', department: 'Information Technology', city: 'Kolhapur' },
+  { name: 'Varun', department: 'Computer Science', city: 'Pune' },
+  { name: 'Akshay', department: 'Information Technology', city: 'Mumbai' },
+  { name: 'Nikhil', department: 'Computer Science', city: 'Satara' },
+  { name: 'Manish', department: 'Computer Science', city: 'Pune' },
+  { name: 'Ishan', department: 'Information Technology', city: 'Nashik' },
+  { name: 'Riya', department: 'Computer Science', city: 'Mumbai' },
+  { name: 'Anand', department: 'Information Technology', city: 'Pune' },
+  { name: 'Gaurav', department: 'Mechanical', city: 'Kolhapur' }
+]
+
+--------------------------------------------------------------------------------
+
+Q13. Display only the name and the address.pincode fields.
+Query:
+db.students.find({}, { name: 1, "address.pincode": 1, _id: 0 })
+
+Output:
+[
+  { name: 'Shubham', address: { pincode: 411004 } },
+  { name: 'Virendra', address: { pincode: 400001 } },
+  { name: 'Anuj', address: { pincode: 411045 } },
+  { name: 'Abhishek', address: { pincode: 422005 } },
+  { name: 'Shreeya', address: { pincode: 400014 } },
+  { name: 'Preeti', address: { pincode: 416001 } },
+  { name: 'Ananya', address: { pincode: 411038 } },
+  { name: 'Rahul', address: { pincode: 400076 } },
+  { name: 'Pankaj', address: { pincode: 422013 } },
+  { name: 'Tanmay', address: { pincode: 411014 } },
+  { name: 'Arjun', address: { pincode: 422003 } },
+  { name: 'Neha', address: { pincode: 416002 } },
+  { name: 'Varun', address: { pincode: 411057 } },
+  { name: 'Akshay', address: { pincode: 400050 } },
+  { name: 'Nikhil', address: { pincode: 415001 } },
+  { name: 'Manish', address: { pincode: 411007 } },
+  { name: 'Ishan', address: { pincode: 422009 } },
+  { name: 'Riya', address: { pincode: 400601 } },
+  { name: 'Anand', address: { pincode: 411001 } },
+  { name: 'Gaurav', address: { pincode: 416003 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q14. Display all students while hiding their age and address.
+Query:
+db.students.find({}, { age: 0, address: 0 })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ] },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ac'), name: 'Gaurav', department: 'Mechanical', marks: 48, city: 'Kolhapur', skills: [ 'AutoCAD', 'C' ] }
+]
+
+--------------------------------------------------------------------------------
+
+Q15. Retrieve students from Pune and display only their name, marks, and department.
+Query:
+db.students.find({ city: "Pune" }, { name: 1, marks: 1, department: 1, _id: 0 })
+
+Output:
+[
+  { name: 'Shubham', department: 'Computer Science', marks: 85 },
+  { name: 'Anuj', department: 'Computer Science', marks: 92 },
+  { name: 'Ananya', department: 'Computer Science', marks: 95 },
+  { name: 'Tanmay', department: 'Information Technology', marks: 82 },
+  { name: 'Varun', department: 'Computer Science', marks: 68 },
+  { name: 'Manish', department: 'Computer Science', marks: 96 },
+  { name: 'Anand', department: 'Information Technology', marks: 93 }
+]
+
+================================================================================
+SECTION 3: SORTING
+================================================================================
+
+Q16. Display all students sorted by marks in ascending order.
+Query:
+db.students.find().sort({ marks: 1 })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ac'), name: 'Gaurav', age: 25, department: 'Mechanical', marks: 48, city: 'Kolhapur', skills: [ 'AutoCAD', 'C' ], address: { street: 'Tarabai Park', pincode: 416003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', age: 24, department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ], address: { street: 'Gangapur Road', pincode: 422013 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', age: 23, department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ], address: { street: 'Powai Naka', pincode: 415001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q17. Display all students sorted by marks in descending order.
+Query:
+db.students.find().sort({ marks: -1 })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', age: 23, department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ], address: { street: 'Powai Naka', pincode: 415001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', age: 24, department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ], address: { street: 'Gangapur Road', pincode: 422013 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ac'), name: 'Gaurav', age: 25, department: 'Mechanical', marks: 48, city: 'Kolhapur', skills: [ 'AutoCAD', 'C' ], address: { street: 'Tarabai Park', pincode: 416003 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q18. Sort students by department alphabetically and then by marks in descending order.
+Query:
+db.students.find().sort({ department: 1, marks: -1 })
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a7'), name: 'Nikhil', age: 23, department: 'Computer Science', marks: 59, city: 'Satara', skills: [ 'C', 'C++' ], address: { street: 'Powai Naka', pincode: 415001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89d'), name: 'Shreeya', age: 21, department: 'Information Technology', marks: 65, city: 'Mumbai', skills: [ 'Java', 'HTML' ], address: { street: 'Dadar Road', pincode: 400014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', age: 24, department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ], address: { street: 'Gangapur Road', pincode: 422013 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ac'), name: 'Gaurav', age: 25, department: 'Mechanical', marks: 48, city: 'Kolhapur', skills: [ 'AutoCAD', 'C' ], address: { street: 'Tarabai Park', pincode: 416003 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q19. Find the top 5 students based on marks.
+Query:
+db.students.find().sort({ marks: -1 }).limit(5)
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q20. Find the three youngest students, sorted by age in ascending order.
+Query:
+db.students.find().sort({ age: 1 }).limit(3)
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } }
+]
+
+================================================================================
+SECTION 4: COMBINED FILTERING + PROJECTION + SORTING
+================================================================================
+
+Q21. Find students with marks greater than 70, display only their name and marks, and sort them by marks in descending order.
+Query:
+db.students.find(
+  { marks: { $gt: 70 } },
+  { name: 1, marks: 1, _id: 0 }
+).sort({ marks: -1 })
+
+Output:
+[
+  { name: 'Manish', marks: 96 },
+  { name: 'Ananya', marks: 95 },
+  { name: 'Anand', marks: 93 },
+  { name: 'Anuj', marks: 92 },
+  { name: 'Arjun', marks: 91 },
+  { name: 'Rahul', marks: 89 },
+  { name: 'Abhishek', marks: 88 },
+  { name: 'Akshay', marks: 87 },
+  { name: 'Shubham', marks: 85 },
+  { name: 'Ishan', marks: 83 },
+  { name: 'Tanmay', marks: 82 },
+  { name: 'Virendra', marks: 78 },
+  { name: 'Riya', marks: 76 },
+  { name: 'Neha', marks: 74 },
+  { name: 'Preeti', marks: 72 }
+]
+
+--------------------------------------------------------------------------------
+
+Q22. Find Computer Science students with marks above 75. Display their name, marks, and city, sorted by marks from highest to lowest.
+Query:
+db.students.find(
+  { department: "Computer Science", marks: { $gt: 75 } },
+  { name: 1, marks: 1, city: 1, _id: 0 }
+).sort({ marks: -1 })
+
+Output:
+[
+  { name: 'Manish', marks: 96, city: 'Pune' },
+  { name: 'Ananya', marks: 95, city: 'Pune' },
+  { name: 'Anuj', marks: 92, city: 'Pune' },
+  { name: 'Arjun', marks: 91, city: 'Nashik' },
+  { name: 'Rahul', marks: 89, city: 'Mumbai' },
+  { name: 'Abhishek', marks: 88, city: 'Nashik' },
+  { name: 'Shubham', marks: 85, city: 'Pune' },
+  { name: 'Riya', marks: 76, city: 'Mumbai' }
+]
+
+--------------------------------------------------------------------------------
+
+Q23. Find students from Pune who have marks between 60 and 90. Display only their name and marks, sorted by name alphabetically.
+Query:
+db.students.find(
+  { city: "Pune", marks: { $gte: 60, $lte: 90 } },
+  { name: 1, marks: 1, _id: 0 }
+).sort({ name: 1 })
+
+Output:
+[
+  { name: 'Shubham', marks: 85 },
+  { name: 'Tanmay', marks: 82 },
+  { name: 'Varun', marks: 68 }
+]
+
+--------------------------------------------------------------------------------
+
+Q24. Find students whose age is greater than 20 and who know MongoDB. Display their name, age, and skills, sorted by age descending.
+Query:
+db.students.find(
+  { age: { $gt: 20 }, skills: "MongoDB" },
+  { name: 1, age: 1, skills: 1, _id: 0 }
+).sort({ age: -1 })
+
+Output:
+[
+  { name: 'Virendra', age: 22, skills: [ 'Java', 'Python', 'MongoDB' ] },
+  { name: 'Arjun', age: 22, skills: [ 'MongoDB', 'Java', 'Python', 'React' ] },
+  { name: 'Ishan', age: 22, skills: [ 'MongoDB', 'Python', 'Java' ] },
+  { name: 'Shubham', age: 21, skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { name: 'Anand', age: 21, skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ] }
+]
+
+--------------------------------------------------------------------------------
+
+Q25. Find the top 3 students from Computer Science based on marks, displaying only their name and marks.
+Query:
+db.students.find(
+  { department: "Computer Science" },
+  { name: 1, marks: 1, _id: 0 }
+).sort({ marks: -1 }).limit(3)
+
+Output:
+[
+  { name: 'Manish', marks: 96 },
+  { name: 'Ananya', marks: 95 },
+  { name: 'Anuj', marks: 92 }
+]
+
+================================================================================
+SECTION 5: ADVANCED PRACTICE
+================================================================================
+
+Q26. Find students who have more than two skills.
+Query:
+db.students.find({
+  $expr: {
+    $gt: [{ $size: "$skills" }, 2]
+  }
+})
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q27. Find students whose marks are not between 50 and 70.
+Query:
+db.students.find({
+  $or: [
+    { marks: { $lt: 50 } },
+    { marks: { $gt: 70 } }
+  ]
+})
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89e'), name: 'Preeti', age: 23, department: 'Computer Science', marks: 72, city: 'Kolhapur', skills: [ 'Python', 'C++', 'SQL' ], address: { street: 'Rajarampuri', pincode: 416001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a4'), name: 'Neha', age: 21, department: 'Information Technology', marks: 74, city: 'Kolhapur', skills: [ 'Python', 'SQL', 'Java' ], address: { street: 'Shahupuri', pincode: 416002 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8aa'), name: 'Riya', age: 20, department: 'Computer Science', marks: 76, city: 'Mumbai', skills: [ 'Python', 'JavaScript' ], address: { street: 'Thane Road', pincode: 400601 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ac'), name: 'Gaurav', age: 25, department: 'Mechanical', marks: 48, city: 'Kolhapur', skills: [ 'AutoCAD', 'C' ], address: { street: 'Tarabai Park', pincode: 416003 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q28. Find students whose address.pincode belongs to 411004 or 400001.
+Query:
+db.students.find({
+  $or: [
+    { "address.pincode": 411004 },
+    { "address.pincode": 400001 }
+  ]
+})
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f899'), name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89a'), name: 'Virendra', age: 22, department: 'Information Technology', marks: 78, city: 'Mumbai', skills: [ 'Java', 'Python', 'MongoDB' ], address: { street: 'Andheri Road', pincode: 400001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q29. Find students whose name contains the substring "an", regardless of case.
+Query:
+db.students.find({
+  name: { $regex: "an", $options: "i" }
+})
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'), name: 'Pankaj', age: 24, department: 'Mechanical', marks: 55, city: 'Nashik', skills: [ 'AutoCAD', 'C' ], address: { street: 'Gangapur Road', pincode: 422013 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a2'), name: 'Tanmay', age: 20, department: 'Information Technology', marks: 82, city: 'Pune', skills: [ 'MongoDB', 'Python', 'JavaScript' ], address: { street: 'Viman Nagar', pincode: 411014 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a9'), name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q30. Find students who satisfy either marks > 85, OR (age < 20 and department is Computer Science).
+Query:
+db.students.find({
+  $or: [
+    { marks: { $gt: 85 } },
+    { age: { $lt: 20 }, department: "Computer Science" }
+  ]
+})
+
+Output:
+[
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89b'), name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89c'), name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f89f'), name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a0'), name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a3'), name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a5'), name: 'Varun', age: 19, department: 'Computer Science', marks: 68, city: 'Pune', skills: [ 'MongoDB', 'Python' ], address: { street: 'Wakad Road', pincode: 411057 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a6'), name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'), name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'), name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q31. Display students who have MongoDB in their skills, showing only their name and skills, sorted alphabetically by name.
+Query:
+db.students.find(
+  { skills: "MongoDB" },
+  { _id: 0, name: 1, skills: 1 }
+).sort({ name: 1 })
+
+Output:
+[
+  { name: 'Abhishek', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ] },
+  { name: 'Akshay', skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { name: 'Anand', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ] },
+  { name: 'Anuj', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ] },
+  { name: 'Arjun', skills: [ 'MongoDB', 'Java', 'Python', 'React' ] },
+  { name: 'Ishan', skills: [ 'MongoDB', 'Python', 'Java' ] },
+  { name: 'Manish', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ] },
+  { name: 'Rahul', skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { name: 'Shubham', skills: [ 'MongoDB', 'Java', 'Python' ] },
+  { name: 'Tanmay', skills: [ 'MongoDB', 'Python', 'JavaScript' ] },
+  { name: 'Varun', skills: [ 'MongoDB', 'Python' ] },
+  { name: 'Virendra', skills: [ 'Java', 'Python', 'MongoDB' ] }
+]
+
+--------------------------------------------------------------------------------
+
+Q32. Find the highest-scoring student from each department using an appropriate aggregation approach.
+Query:
+db.students.aggregate([
+  { $sort: { department: 1, marks: -1 } },
+  { $group: { _id: "$department", student: { $first: "$$ROOT" } } }
+])
+
+Output:
+[
+  {
+    _id: 'Information Technology',
+    student: {
+      _id: ObjectId('6a854a8bb5e4c7c289b5f8ab'),
+      name: 'Anand',
+      age: 21,
+      department: 'Information Technology',
+      marks: 93,
+      city: 'Pune',
+      skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ],
+      address: { street: 'Koregaon Park', pincode: 411001 }
+    }
+  },
+  {
+    _id: 'Computer Science',
+    student: {
+      _id: ObjectId('6a854a8bb5e4c7c289b5f8a8'),
+      name: 'Manish',
+      age: 18,
+      department: 'Computer Science',
+      marks: 96,
+      city: 'Pune',
+      skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ],
+      address: { street: 'Aundh Road', pincode: 411007 }
+    }
+  },
+  {
+    _id: 'Mechanical',
+    student: {
+      _id: ObjectId('6a854a8bb5e4c7c289b5f8a1'),
+      name: 'Pankaj',
+      age: 24,
+      department: 'Mechanical',
+      marks: 55,
+      city: 'Nashik',
+      skills: [ 'AutoCAD', 'C' ],
+      address: { street: 'Gangapur Road', pincode: 422013 }
+    }
+  }
+]
+
+--------------------------------------------------------------------------------
+
+Q33. Retrieve students with marks >= 75, exclude _id, sort by marks descending, and return only the first 10 documents.
+Query:
+db.students.find(
+  { marks: { $gte: 75 } },
+  { _id: 0 }
+).sort({ marks: -1 }).limit(10)
+
+Output:
+[
+  { name: 'Manish', age: 18, department: 'Computer Science', marks: 96, city: 'Pune', skills: [ 'MongoDB', 'Python', 'Java', 'C++', 'React' ], address: { street: 'Aundh Road', pincode: 411007 } },
+  { name: 'Ananya', age: 19, department: 'Computer Science', marks: 95, city: 'Pune', skills: [ 'Python', 'JavaScript', 'TensorFlow' ], address: { street: 'Kothrud Road', pincode: 411038 } },
+  { name: 'Anand', age: 21, department: 'Information Technology', marks: 93, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python', 'Node.js' ], address: { street: 'Koregaon Park', pincode: 411001 } },
+  { name: 'Anuj', age: 19, department: 'Computer Science', marks: 92, city: 'Pune', skills: [ 'MongoDB', 'Python', 'C++', 'JavaScript' ], address: { street: 'Baner Road', pincode: 411045 } },
+  { name: 'Arjun', age: 22, department: 'Computer Science', marks: 91, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'React' ], address: { street: 'Panchavati', pincode: 422003 } },
+  { name: 'Rahul', age: 18, department: 'Computer Science', marks: 89, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Powai Road', pincode: 400076 } },
+  { name: 'Abhishek', age: 20, department: 'Computer Science', marks: 88, city: 'Nashik', skills: [ 'MongoDB', 'Java', 'Python', 'C++' ], address: { street: 'College Road', pincode: 422005 } },
+  { name: 'Akshay', age: 20, department: 'Information Technology', marks: 87, city: 'Mumbai', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'Bandra Road', pincode: 400050 } },
+  { name: 'Shubham', age: 21, department: 'Computer Science', marks: 85, city: 'Pune', skills: [ 'MongoDB', 'Java', 'Python' ], address: { street: 'FC Road', pincode: 411004 } },
+  { name: 'Ishan', age: 22, department: 'Information Technology', marks: 83, city: 'Nashik', skills: [ 'MongoDB', 'Python', 'Java' ], address: { street: 'Indira Nagar', pincode: 422009 } }
+]
+
+--------------------------------------------------------------------------------
+
+Q34. Find students from Pune or Mumbai whose marks are greater than 80, display name, city, and marks, and sort first by city and then by marks descending.
+Query:
+db.students.find(
+  { $or: [{ city: "Pune", marks: { $gt: 80 } }, { city: "Mumbai", marks: { $gt: 80 } }] },
+  { _id: 0, name: 1, city: 1, marks: 1 }
+).sort({ city: 1, marks: -1 })
+
+Output:
+[
+  { name: 'Rahul', marks: 89, city: 'Mumbai' },
+  { name: 'Akshay', marks: 87, city: 'Mumbai' },
+  { name: 'Manish', marks: 96, city: 'Pune' },
+  { name: 'Ananya', marks: 95, city: 'Pune' },
+  { name: 'Anand', marks: 93, city: 'Pune' },
+  { name: 'Anuj', marks: 92, city: 'Pune' },
+  { name: 'Shubham', marks: 85, city: 'Pune' },
+  { name: 'Tanmay', marks: 82, city: 'Pune' }
+]
+
+--------------------------------------------------------------------------------
+
+Q35. Write a query combining $and, $or, $in, $gt, $lt, projection, sorting, and limit() to retrieve the most relevant students according to specified criteria.
+Query:
+db.students.find(
+  {
+    $and: [
+      { $or: [{ department: "Computer Science" }, { department: "Information Technology" }] },
+      { city: { $in: ["Pune", "Mumbai"] } },
+      { marks: { $gt: 75 } },
+      { age: { $lt: 23 } }
+    ]
+  },
+  { _id: 0, name: 1, department: 1, city: 1, marks: 1 }
+).sort({ marks: -1 }).limit(5)
+
+Output:
+[
+  { name: 'Manish', department: 'Computer Science', marks: 96, city: 'Pune' },
+  { name: 'Ananya', department: 'Computer Science', marks: 95, city: 'Pune' },
+  { name: 'Anand', department: 'Information Technology', marks: 93, city: 'Pune' },
+  { name: 'Anuj', department: 'Computer Science', marks: 92, city: 'Pune' },
+  { name: 'Rahul', department: 'Computer Science', marks: 89, city: 'Mumbai' }
+]
+
+================================================================================
+CONCLUSION
+================================================================================
+Successfully executed advanced queries covering all conditional filters,
+projections, single/multi-key sorting, regex, and aggregation pipelines on 
+the students collection using MongoDB.
